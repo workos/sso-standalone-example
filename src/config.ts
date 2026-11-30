@@ -15,7 +15,7 @@ function required(name: string): string {
   return value;
 }
 
-const baseUrl = process.env.BASE_URL ?? "http://localhost:3000";
+const baseUrl = (process.env.BASE_URL ?? "http://localhost:3000").replace(/\/+$/, "");
 
 export const config = Object.freeze({
   workosApiKey: required("WORKOS_API_KEY"),
